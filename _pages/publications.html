@@ -11,19 +11,39 @@ author_profile: true
 
 {% include base_path %}
 
-<!-- New style rendering if publication categories are defined -->
+<!-- New style rendering if publication categories are defined.
+     Each category is split into collapsible years (newest first, open by default).
+     Inside a year, papers where I am first author come first, then second author, then the rest;
+     the position is read from where <strong>M. Usama</strong> sits in the citation. -->
 {% if site.publication_category %}
   {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
+    {% assign cat_posts = site.publications | where: "category", category[0] | reverse %}
+    {% if cat_posts.size == 0 %}{% continue %}{% endif %}
+    <h2>{{ category[1].title }}</h2><hr />
+    {% assign year_list = "" %}
+    {% for post in cat_posts %}
+      {% assign y = post.date | date: "%Y" %}
+      {% unless year_list contains y %}{% assign year_list = year_list | append: y | append: "," %}{% endunless %}
+    {% endfor %}
+    {% assign years = year_list | split: "," %}
+    {% for y in years %}
+      {% assign year_count = 0 %}
+      {% for post in cat_posts %}{% assign py = post.date | date: "%Y" %}{% if py == y %}{% assign year_count = year_count | plus: 1 %}{% endif %}{% endfor %}
+      <details class="pub-year" open>
+        <summary><span class="pub-year__label">{{ y }}</span> <span class="pub-year__count">({{ year_count }})</span></summary>
+        {% for rank in (1..3) %}
+          {% for post in cat_posts %}
+            {% assign py = post.date | date: "%Y" %}
+            {% if py != y %}{% continue %}{% endif %}
+            {% assign before = post.citation | split: "<strong>M. Usama</strong>" | first %}
+            {% assign names_before = before | replace: " and ", ", " | split: ", " %}
+            {% assign prank = names_before.size | plus: 1 %}
+            {% if prank > 3 %}{% assign prank = 3 %}{% endif %}
+            {% if prank != rank %}{% continue %}{% endif %}
+            {% include archive-single.html %}
+          {% endfor %}
+        {% endfor %}
+      </details>
     {% endfor %}
   {% endfor %}
 {% else %}

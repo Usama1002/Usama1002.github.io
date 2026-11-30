@@ -243,3 +243,62 @@
     }
   }
 }
+
+
+/* Publications page: collapsible year groups */
+
+.pub-year {
+  margin: 0.4em 0 0.6em;
+
+  > summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+    padding: 0.3em 0;
+    border-bottom: 1px solid var(--global-border-color);
+    font-family: $sans-serif-narrow;
+    font-size: 1.15em;
+    font-weight: bold;
+    color: var(--global-text-color);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 0.45em;
+      height: 0.45em;
+      margin-right: 0.15em;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(-45deg);
+      transition: transform 0.15s ease;
+      position: relative;
+      top: -0.1em;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-link-color);
+    }
+  }
+
+  &[open] > summary::before {
+    transform: rotate(45deg) translate(-0.1em, -0.1em);
+  }
+
+  > summary + .list__item .archive__item-title {
+    margin-top: 0.8em;
+  }
+
+  .pub-year__count {
+    font-weight: normal;
+    font-size: 0.85em;
+    color: var(--global-text-color-light);
+  }
+}
