@@ -30,10 +30,11 @@ citation: '<strong>M. Usama</strong> and Y. Jung, &quot;Beyond Adjacent Layers: 
   <p class="actions">
     <a class="btn" href="https://neurips.cc/virtual/2026/loc/sydney/poster/152044">NeurIPS</a>
     <a class="btn" href="https://openreview.net/forum?id=VvbFs1vt1f#discussion">OpenReview</a>
-    <a class="btn" href="https://arxiv.org/abs/2610.15159">Paper on arXiv</a>
+    <a class="btn" href="https://arxiv.org/abs/2610.15159">arXiv</a>
     <a class="btn" href="https://openreview.net/pdf?id=VvbFs1vt1f">PDF</a>
     <a class="btn" href="https://github.com/Usama1002/fcm-layer-fusion">Code</a>
     <a class="btn" href="/assets/fcm/fcm-neurips2026-slides.pdf">Slides</a>
+    <a class="btn" href="#poster">Poster</a>
     <a class="btn" href="#citation">Cite</a>
   </p>
 </header>
@@ -142,6 +143,20 @@ citation: '<strong>M. Usama</strong> and Y. Jung, &quot;Beyond Adjacent Layers: 
 <p>Mistral-7B is the one clear loss, where FCM is 13.4% worse than ShortGPT. Mistral uses sliding-window attention, so how similar two layers are depends on token position, and mean pooling over positions throws that signal away. On Mistral, 68.4% of the cross-position activation variance sits in the top 5% of positions, against 14 to 16% on the other models. Computing CKA over all tokens instead of mean-pooled ones narrows the gap to 5.3% but does not close it.</p>
 
 <p>We have only tested decoder-only models, and long-context behaviour beyond 2048 tokens and mathematical reasoning were not measured. The paper's limitations section lists the remaining gaps, including baselines we could not run under matched recovery.</p>
+</section>
+
+<section id="poster">
+<h2>Poster</h2>
+<p>The poster we presented at NeurIPS 2026 in Sydney.</p>
+<figure class="wide teaser">
+  <a href="/assets/fcm/fcm-neurips2026-poster.png">
+    <picture>
+      <source srcset="/assets/fcm/poster.webp" type="image/webp">
+      <img src="/assets/fcm/fcm-neurips2026-poster.png" width="3840" height="2880" loading="lazy" decoding="async" alt="NeurIPS 2026 poster for Beyond Adjacent Layers. It shows that similar layers in an LLM are often far apart, the three steps of FCM (measure similarity, find communities, keep one layer per community), perplexity gains over ShortGPT on 12 of 13 models, the gap growing with compression, and results beyond perplexity on Qwen2.5-7B.">
+    </picture>
+  </a>
+  <figcaption>Select the poster to open it at full resolution (3840 &times; 2880).</figcaption>
+</figure>
 </section>
 
 <section id="citation">

@@ -117,6 +117,9 @@ p { margin-top: 0; margin-bottom: 1.1em; }
 figure { margin: 36px auto; }
 figcaption { font-family: var(--sans); font-size: 14px; line-height: 1.55; color: var(--ink-2); margin-top: 12px; max-width: 680px; }
 .teaser img { display: block; width: 100%; height: auto; border-radius: 6px; }
+/* The poster has a white background, so a thin rule keeps its edge visible on the white page. */
+#poster img { border: 1px solid var(--rule); }
+#poster figure a { display: block; }
 :root[data-theme="dark"] .teaser img { background: #ffffff; }
 
 .steps { padding-left: 1.4em; }
